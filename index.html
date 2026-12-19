@@ -24,6 +24,28 @@
     catch (e) { /* Private browsing can block localStorage. */ }
   </script>
   <script src="main.js?v=20261114-final-polish" defer></script>
+<style>
+    .scholar {color:var(--accent);font-size:.83rem;font-weight:700;margin:6px 0}
+    .flight-map {width:180px;flex:none;color:#72a5ff}
+    .research-focus .focus-text {flex:1}
+    .builds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
+    .builds .project-card:last-child {display:flex;flex-direction:column}
+    .builds .project-body h3 {font-size:1.25rem}
+    .builds .project-body p {font-size:.91rem}
+    .demo {background:radial-gradient(ellipse at top right,#27468a,transparent 75%),#101e3b;color:white;padding:20px;display:grid;align-content:center;gap:14px;min-height:190px}
+    .demo header,.demo footer,.demo-row {display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .demo header {font:700 .74rem var(--font-display);letter-spacing:.1em}
+    .demo small {color:#c7d8fa;font:.75rem var(--font-body);letter-spacing:0}
+    .demo-row {background:#ffffff10;border-left:3px solid #70d6dd;padding:11px 14px;border-radius:5px;font-size:.85rem}
+    .demo-row+.demo-row {margin-top:6px;border-color:#a197ff}
+    .demo button {background:#ffffff12;border:1px solid #ffffff44;color:white;padding:6px 12px;border-radius:8px;cursor:pointer;font:600 .8rem var(--font-body);min-height:36px}
+    .demo button:hover,.demo button[aria-pressed=true] {background:#fff;color:#13203d}
+    .rgb {background:radial-gradient(ellipse at 80% 20%,#30265a,transparent 70%),#0c1224}
+    .rgb time {text-align:center;display:block;color:var(--led,#56f4e4);text-shadow:0 0 20px currentColor;font:600 clamp(2rem,5vw,3.5rem)/1.35 monospace;letter-spacing:.03em}
+    .rgb footer {justify-content:center}
+    .visual-thesis img {width:100%;object-fit:cover;object-position:top;min-height:0;flex:1;margin-top:8px;border-radius:5px}
+    @media(max-width:800px){.builds{grid-template-columns:1fr}.flight-map{display:none}.demo{padding:16px}.demo-row{font-size:.79rem;padding:10px}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -62,15 +84,15 @@
           <div class="eyebrow"><span class="eyebrow-line"></span> ACADEMIC &amp; PROFESSIONAL PORTFOLIO</div>
           <h1 id="hero-title">Hello, I'm <span class="accent-text">Fahim Muntasir.</span></h1>
           <p class="hero-role">Master's Student in <strong>Information and Communication Engineering</strong></p>
-          <p class="hero-description">Focused on <strong>Wireless Network Communication Technology</strong>, with a background in computer science, software development, technical support, and project operations.</p>
+          <p class="hero-description">I study how drones can stay connected as they move. My master's research at <strong>CUST</strong> focuses on routing in <strong>flying ad hoc networks (FANETs)</strong>.</p>
           <div class="hero-actions">
             <a href="#projects" class="button button-primary">Explore my work <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
             <a href="assets/documents/Professional_Resume.pdf" class="button button-outline" target="_blank" rel="noopener noreferrer">View resume <i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i></a>
           </div>
           <div class="hero-meta" aria-label="Academic and professional profiles">
-            <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Engineering &amp; Research</span>
+            <span><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> FANET Research</span>
             <span class="meta-divider" aria-hidden="true"></span>
-            <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Technical &amp; Project Experience</span>
+            <span><i class="fa-solid fa-briefcase" aria-hidden="true"></i> Software &amp; Embedded Systems</span>
           </div>
         </div>
         <div class="portrait-wrap">
@@ -110,6 +132,7 @@
                 </div>
                 <h3>Master of Engineering</h3>
                 <p class="education-field">Information and Communication Engineering</p>
+                <div class="scholar"><i class="fa-solid fa-award" aria-hidden="true"></i> Jilin Provincial Government Scholarship</div>
                 <div class="education-footer">
                   <span class="education-university">Changchun University of Science and Technology</span>
                   <span class="education-place"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Changchun, China <img class="country-flag" src="https://flagcdn.com/w20/cn.png" alt="China flag" loading="lazy" width="20" height="13"></span>
@@ -137,11 +160,16 @@
         <aside class="research-focus" aria-labelledby="research-title">
           <div class="focus-icon"><i class="fa-solid fa-tower-broadcast" aria-hidden="true"></i></div>
           <div class="focus-text">
-            <span class="small-label">CURRENT ACADEMIC DIRECTION</span>
-            <h3 id="research-title">Wireless Network Communication Technology</h3>
-            <p>This is my current supervised research direction. Specific thesis questions, methods, and results will be added as the research develops.</p>
+            <span class="small-label">MASTER’S RESEARCH · IN PROGRESS</span>
+            <h3 id="research-title">Choosing stable routes between moving drones</h3>
+            <p>Can a network deliver more packets by choosing links that are likely to last? I plan to test this in ns-3 with drones moving in 3D. My approach groups drones by link stability and remaining energy, then uses Q-learning to route packets between groups.</p>
           </div>
-          <span class="focus-decoration" aria-hidden="true"><i class="fa-solid fa-arrow-trend-up"></i></span>
+          <svg class="flight-map" viewBox="0 0 180 120" aria-hidden="true" fill="none" stroke="currentColor">
+            <g stroke-dasharray="4 4"><circle cx="42" cy="46" r="39"/><circle cx="137" cy="76" r="39"/></g>
+            <path d="M18 52L42 46 48 21M42 46L60 68M121 54L137 76 164 67M137 76L132 98"/>
+            <path d="M42 46L137 76" stroke="#61ebdb" stroke-width="3"/>
+            <g fill="white"><circle cx="18" cy="52" r="4"/><circle cx="48" cy="21" r="4"/><circle cx="60" cy="68" r="4"/><circle cx="121" cy="54" r="4"/><circle cx="164" cy="67" r="4"/><circle cx="132" cy="98" r="4"/><circle cx="42" cy="46" r="7"/><circle cx="137" cy="76" r="7"/></g>
+          </svg>
         </aside>
       </div>
     </section>
@@ -151,7 +179,42 @@
       <div class="container">
         <div class="section-heading">
           <div><div class="kicker">02 / SELECTED WORK</div><h2 id="projects-title">Projects<span class="accent-text">.</span></h2></div>
-          <p>Selected work in information theory, laser optics, and web systems.</p>
+          <p>Try two interactive previews, then explore my research and undergraduate thesis.</p>
+        </div>
+        <div class="builds">
+          <article class="project-card">
+            <div class="demo">
+              <header>ASTRA <small>Sample schedule</small></header>
+              <div id="agenda" aria-live="polite">
+                <div class="demo-row"><strong>Wireless Networks</strong><span>09:00</span></div>
+                <div class="demo-row"><strong>Research meeting</strong><span>14:00</span></div>
+              </div>
+              <footer><strong id="weekday">Monday</strong><button type="button" id="next-day" aria-controls="agenda">Next day →</button></footer>
+            </div>
+            <div class="project-body">
+              <div class="project-type">PERSONAL WEB APP</div>
+              <h3>Astra · AcademicOS</h3>
+              <p>I built Astra to keep my timetable, assignments and grades together. I can check my next class on my phone and review semester progress on my laptop.</p>
+              <div class="project-tags"><span>JavaScript</span><span>Supabase</span><span>PWA</span></div>
+            </div>
+          </article>
+          <article class="project-card">
+            <div class="demo rgb">
+              <header>RGB CLOCK <small>Browser preview · local time</small></header>
+              <time id="local-clock">00:00:00</time>
+              <footer role="group" aria-label="Clock colour">
+                <button type="button" data-led="#56f4e4" aria-pressed="true">Mint</button>
+                <button type="button" data-led="#ffbb62" aria-pressed="false">Amber</button>
+                <button type="button" data-led="#cc9eff" aria-pressed="false">Violet</button>
+              </footer>
+            </div>
+            <div class="project-body">
+              <div class="project-type">EMBEDDED SYSTEMS</div>
+              <h3>ESP32 RGB Smart Clock</h3>
+              <p>I paired an ESP32 clock with a web dashboard to control the display over Wi-Fi. Try the colours above to see how they look against a dark background.</p>
+              <div class="project-tags"><span>ESP32</span><span>Arduino</span><span>Wi-Fi</span></div>
+            </div>
+          </article>
         </div>
         <div class="project-grid">
           <!-- Illustrative scientific plot, not the project's measured results. -->
@@ -197,38 +260,7 @@
           <article class="project-card project-card--thesis">
             <div class="project-visual visual-thesis" aria-hidden="true">
               <div class="visual-top"><span>03 / THESIS</span><i class="fa-solid fa-window-maximize"></i></div>
-              <svg class="project-graphic" viewBox="0 0 270 76" fill="none" focusable="false">
-                <!-- Browser shell and navigation -->
-                <rect x="24" y="3" width="222" height="69" rx="7" fill="#F4FAFF" fill-opacity=".97"/>
-                <path d="M24 10A7 7 0 0 1 31 3H239A7 7 0 0 1 246 10V17H24V10Z" fill="#B8DEED"/>
-                <circle cx="34" cy="10" r="2" fill="#467990"/>
-                <circle cx="42" cy="10" r="2" fill="#6A9CB2"/>
-                <circle cx="50" cy="10" r="2" fill="#6A9CB2"/>
-                <rect x="61" y="7" width="110" height="6" rx="3" fill="#E8F4FA"/>
-                <!-- Dashboard sidebar and top search bar -->
-                <rect x="24" y="17" width="49" height="55" fill="#DCECF4"/>
-                <rect x="33" y="25" width="30" height="5" rx="2" fill="#3D849F"/>
-                <rect x="33" y="36" width="24" height="3" rx="1.5" fill="#8AB1C3"/>
-                <rect x="33" y="44" width="30" height="3" rx="1.5" fill="#8AB1C3"/>
-                <rect x="33" y="52" width="21" height="3" rx="1.5" fill="#8AB1C3"/>
-                <rect x="82" y="23" width="106" height="12" rx="4" fill="#EDF5FA" stroke="#B7D0DF" stroke-width=".7"/>
-                <circle cx="90" cy="29" r="2.2" stroke="#538CA6" stroke-width="1.1"/>
-                <path d="M92 31L95 34" stroke="#538CA6" stroke-width="1.1" stroke-linecap="round"/>
-                <rect x="199" y="23" width="36" height="12" rx="4" fill="#3288A7"/>
-                <path d="M209 29H225M217 25V33" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
-                <!-- Classified listing tiles -->
-                <rect x="82" y="41" width="45" height="25" rx="3" fill="#E5F1F7"/>
-                <rect x="135" y="41" width="45" height="25" rx="3" fill="#E5F1F7"/>
-                <rect x="188" y="41" width="45" height="25" rx="3" fill="#E5F1F7"/>
-                <rect x="86" y="45" width="37" height="12" rx="2" fill="#9CC6D7"/>
-                <rect x="139" y="45" width="37" height="12" rx="2" fill="#A9D4CA"/>
-                <rect x="192" y="45" width="37" height="12" rx="2" fill="#AEC8E6"/>
-                <path d="M90 53L97 48L102 51L109 46L119 54" stroke="#548BA5" stroke-width="1.3"/>
-                <path d="M143 53L151 47L157 52L165 48L173 54" stroke="#5A9D96" stroke-width="1.3"/>
-                <rect x="86" y="60" width="24" height="2.5" rx="1.2" fill="#6C9AB0"/>
-                <rect x="139" y="60" width="26" height="2.5" rx="1.2" fill="#6C9AB0"/>
-                <rect x="192" y="60" width="23" height="2.5" rx="1.2" fill="#6C9AB0"/>
-              </svg>
+              <img loading="lazy" alt="" src="https://raw.githubusercontent.com/fahimuntasir/Classified-Multi-Vendor-Ads-Management-Website/main/screenshots/homepage.png">
               <span class="visual-bottom">2023 · CLASSIFIED ADS PLATFORM</span>
             </div>
             <div class="project-body">
@@ -436,5 +468,36 @@
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
+<script>
+    (() => {
+      const days = [
+        ['Monday', 'Wireless Networks', '09:00', 'Research meeting', '14:00'],
+        ['Tuesday', 'Signal Processing', '08:30', 'Simulation lab', '15:30'],
+        ['Wednesday', 'Machine Learning', '10:00', 'Paper discussion', '13:30'],
+        ['Thursday', 'Information Theory', '09:30', 'Lab meeting', '16:00'],
+        ['Friday', 'Network Security', '08:00', 'Weekly review', '14:30']
+      ];
+      let day = 0;
+      const next = document.getElementById('next-day');
+      next.addEventListener('click', () => {
+        day = (day + 1) % days.length;
+        document.getElementById('weekday').textContent = days[day][0];
+        document.querySelectorAll('#agenda strong, #agenda span').forEach((field, i) => {
+          field.textContent = days[day][i + 1];
+        });
+        next.textContent = day === 4 ? 'Monday →' : 'Next day →';
+      });
+      const clock = document.getElementById('local-clock');
+      const format = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
+      function tick() { clock.textContent = format.format(new Date()); }
+      tick();
+      setInterval(tick, 1000);
+      const colours = document.querySelectorAll('[data-led]');
+      colours.forEach(button => button.addEventListener('click', () => {
+        clock.style.setProperty('--led', button.dataset.led);
+        colours.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+      }));
+    })();
+  </script>
 </body>
 </html>
