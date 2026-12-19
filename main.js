@@ -73,7 +73,7 @@
   window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
 
   // Highlight the navigation link corresponding to the visible section.
-  const watchedSections = [...document.querySelectorAll('#home, #about, #projects, #experience, #contact')];
+  const watchedSections = navLinks.map(link => document.getElementById(link.hash.slice(1))).filter(Boolean);
   function setActiveLink(id) {
     navLinks.forEach(link => {
       const active = link.getAttribute('href') === `#${id}`;
@@ -82,15 +82,38 @@
       else link.removeAttribute('aria-current');
     });
   }
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(entries => {
-      const intersecting = entries.filter(entry => entry.isIntersecting)
-        .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-      if (intersecting.length) setActiveLink(intersecting[0].target.id);
-    }, { rootMargin: '-15% 0px -65% 0px', threshold: 0 });
-    watchedSections.forEach(section => observer.observe(section));
+  let framePending = false;
+  let currentSection;
+  function updateNavigation() {
+    framePending = false;
+    const marker = Math.max((header?.offsetHeight || 0) + 12, window.innerHeight * 0.28);
+    let visible = watchedSections[0];
+    for (const section of watchedSections) {
+      if (section.getBoundingClientRect().top > marker) break;
+      visible = section;
+    }
+    // Short final sections cannot always scroll up to the marker.
+    if (window.scrollY > 0 && window.scrollY + window.innerHeight >= root.scrollHeight - 3) {
+      visible = watchedSections[watchedSections.length - 1];
+    }
+    if (visible && visible.id !== currentSection) {
+      currentSection = visible.id;
+      setActiveLink(currentSection);
+    }
   }
-  navLinks.forEach(link => link.addEventListener('click', () => setActiveLink(link.hash.slice(1))));
+  function scheduleNavigation() {
+    if (framePending) return;
+    framePending = true;
+    window.requestAnimationFrame(updateNavigation);
+  }
+  window.addEventListener('scroll', scheduleNavigation, { passive: true });
+  window.addEventListener('resize', scheduleNavigation);
+  window.addEventListener('pageshow', scheduleNavigation);
+  if ('ResizeObserver' in window) {
+    const sectionObserver = new ResizeObserver(scheduleNavigation);
+    watchedSections.forEach(section => sectionObserver.observe(section));
+  }
+  updateNavigation();
 
   const updateHeader = () => header?.classList.toggle('is-scrolled', window.scrollY > 12);
   window.addEventListener('scroll', updateHeader, { passive: true });
