@@ -28,23 +28,8 @@
     .scholar {color:var(--accent);font-size:.83rem;font-weight:700;margin:6px 0}
     .flight-map {width:180px;flex:none;color:#72a5ff}
     .research-focus .focus-text {flex:1}
-    .builds {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:22px}
-    .builds .project-card:last-child {display:flex;flex-direction:column}
-    .builds .project-body h3 {font-size:1.25rem}
-    .builds .project-body p {font-size:.91rem}
-    .demo {background:radial-gradient(ellipse at top right,#27468a,transparent 75%),#101e3b;color:white;padding:20px;display:grid;align-content:center;gap:14px;min-height:190px}
-    .demo header,.demo footer,.demo-row {display:flex;align-items:center;justify-content:space-between;gap:8px}
-    .demo header {font:700 .74rem var(--font-display);letter-spacing:.1em}
-    .demo small {color:#c7d8fa;font:.75rem var(--font-body);letter-spacing:0}
-    .demo-row {background:#ffffff10;border-left:3px solid #70d6dd;padding:11px 14px;border-radius:5px;font-size:.85rem}
-    .demo-row+.demo-row {margin-top:6px;border-color:#a197ff}
-    .demo button {background:#ffffff12;border:1px solid #ffffff44;color:white;padding:6px 12px;border-radius:8px;cursor:pointer;font:600 .8rem var(--font-body);min-height:36px}
-    .demo button:hover,.demo button[aria-pressed=true] {background:#fff;color:#13203d}
-    .rgb {background:radial-gradient(ellipse at 80% 20%,#30265a,transparent 70%),#0c1224}
-    .rgb time {text-align:center;display:block;color:var(--led,#56f4e4);text-shadow:0 0 20px currentColor;font:600 clamp(2rem,5vw,3.5rem)/1.35 monospace;letter-spacing:.03em}
-    .rgb footer {justify-content:center}
     .visual-thesis img {width:100%;object-fit:cover;object-position:top;min-height:0;flex:1;margin-top:8px;border-radius:5px}
-    @media(max-width:800px){.builds{grid-template-columns:1fr}.flight-map{display:none}.demo{padding:16px}.demo-row{font-size:.79rem;padding:10px}}
+    @media(max-width:800px){.flight-map{display:none}}
   </style>
 </head>
 <body>
@@ -179,42 +164,7 @@
       <div class="container">
         <div class="section-heading">
           <div><div class="kicker">02 / SELECTED WORK</div><h2 id="projects-title">Projects<span class="accent-text">.</span></h2></div>
-          <p>Try two interactive previews, then explore my research and undergraduate thesis.</p>
-        </div>
-        <div class="builds">
-          <article class="project-card">
-            <div class="demo">
-              <header>ASTRA <small>Sample schedule</small></header>
-              <div id="agenda" aria-live="polite">
-                <div class="demo-row"><strong>Wireless Networks</strong><span>09:00</span></div>
-                <div class="demo-row"><strong>Research meeting</strong><span>14:00</span></div>
-              </div>
-              <footer><strong id="weekday">Monday</strong><button type="button" id="next-day" aria-controls="agenda">Next day →</button></footer>
-            </div>
-            <div class="project-body">
-              <div class="project-type">PERSONAL WEB APP</div>
-              <h3>Astra · AcademicOS</h3>
-              <p>I built Astra to keep my timetable, assignments and grades together. I can check my next class on my phone and review semester progress on my laptop.</p>
-              <div class="project-tags"><span>JavaScript</span><span>Supabase</span><span>PWA</span></div>
-            </div>
-          </article>
-          <article class="project-card">
-            <div class="demo rgb">
-              <header>RGB CLOCK <small>Browser preview · local time</small></header>
-              <time id="local-clock">00:00:00</time>
-              <footer role="group" aria-label="Clock colour">
-                <button type="button" data-led="#56f4e4" aria-pressed="true">Mint</button>
-                <button type="button" data-led="#ffbb62" aria-pressed="false">Amber</button>
-                <button type="button" data-led="#cc9eff" aria-pressed="false">Violet</button>
-              </footer>
-            </div>
-            <div class="project-body">
-              <div class="project-type">EMBEDDED SYSTEMS</div>
-              <h3>ESP32 RGB Smart Clock</h3>
-              <p>I paired an ESP32 clock with a web dashboard to control the display over Wi-Fi. Try the colours above to see how they look against a dark background.</p>
-              <div class="project-tags"><span>ESP32</span><span>Arduino</span><span>Wi-Fi</span></div>
-            </div>
-          </article>
+          <p>Selected work in information theory, laser optics, and web systems.</p>
         </div>
         <div class="project-grid">
           <!-- Illustrative scientific plot, not the project's measured results. -->
@@ -468,36 +418,5 @@
   <button class="back-to-top" id="back-to-top" type="button" aria-label="Back to top" title="Back to top">
     <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
   </button>
-<script>
-    (() => {
-      const days = [
-        ['Monday', 'Wireless Networks', '09:00', 'Research meeting', '14:00'],
-        ['Tuesday', 'Signal Processing', '08:30', 'Simulation lab', '15:30'],
-        ['Wednesday', 'Machine Learning', '10:00', 'Paper discussion', '13:30'],
-        ['Thursday', 'Information Theory', '09:30', 'Lab meeting', '16:00'],
-        ['Friday', 'Network Security', '08:00', 'Weekly review', '14:30']
-      ];
-      let day = 0;
-      const next = document.getElementById('next-day');
-      next.addEventListener('click', () => {
-        day = (day + 1) % days.length;
-        document.getElementById('weekday').textContent = days[day][0];
-        document.querySelectorAll('#agenda strong, #agenda span').forEach((field, i) => {
-          field.textContent = days[day][i + 1];
-        });
-        next.textContent = day === 4 ? 'Monday →' : 'Next day →';
-      });
-      const clock = document.getElementById('local-clock');
-      const format = new Intl.DateTimeFormat('en-GB', {hour:'2-digit', minute:'2-digit', second:'2-digit', hourCycle:'h23'});
-      function tick() { clock.textContent = format.format(new Date()); }
-      tick();
-      setInterval(tick, 1000);
-      const colours = document.querySelectorAll('[data-led]');
-      colours.forEach(button => button.addEventListener('click', () => {
-        clock.style.setProperty('--led', button.dataset.led);
-        colours.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-      }));
-    })();
-  </script>
 </body>
 </html>
